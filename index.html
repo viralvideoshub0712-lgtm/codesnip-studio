@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeSnip Studio — Snippet Library & Live Web Playground</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">CodeSnip</div>
+          <div class="brand-sub">Studio & Playground</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="playground" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Live Playground</span>
+        </button>
+        <button class="nav-item" data-view="library" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Snippet Library</span>
+          <span class="nav-badge" id="nav-snip-count">0</span>
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.09 1.24.51 1.51 1H21a2 2 0 1 1 0 4h-.09c-.27.49-.85.91-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Light mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="page-title">Live Playground</h1>
+          <p class="page-subtitle" id="page-subtitle">Write HTML, CSS, and JavaScript with instant preview and console output.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="new-snip-btn" type="button">+ New Snippet</button>
+        </div>
+      </header>
+
+      <!-- View: Playground -->
+      <section class="view active" id="view-playground">
+        <div class="pg-toolbar">
+          <div class="pg-templates">
+            <label for="template-select" class="muted">Template:</label>
+            <select id="template-select">
+              <option value="counter">Interactive Counter</option>
+              <option value="neon">Neon Glow Button</option>
+              <option value="glass">Glassmorphism Card</option>
+              <option value="blank">Blank Canvas</option>
+            </select>
+          </div>
+          <div class="pg-actions">
+            <label class="toggle-inline">
+              <input type="checkbox" id="autorun-toggle" checked />
+              <span>Auto-run</span>
+            </label>
+            <button class="btn btn-secondary btn-sm" id="save-from-pg-btn" type="button">Save as Snippet</button>
+            <button class="btn btn-primary btn-sm" id="run-btn" type="button">▶ Run</button>
+          </div>
+        </div>
+
+        <div class="playground-split">
+          <div class="editor-pane card">
+            <div class="editor-tabs" role="tablist">
+              <button class="editor-tab active" data-lang="html" type="button">HTML</button>
+              <button class="editor-tab" data-lang="css" type="button">CSS</button>
+              <button class="editor-tab" data-lang="js" type="button">JavaScript</button>
+            </div>
+            <textarea id="ed-html" class="code-editor active" spellcheck="false" aria-label="HTML editor"></textarea>
+            <textarea id="ed-css" class="code-editor" spellcheck="false" aria-label="CSS editor"></textarea>
+            <textarea id="ed-js" class="code-editor" spellcheck="false" aria-label="JavaScript editor"></textarea>
+          </div>
+
+          <div class="preview-pane">
+            <div class="card preview-card">
+              <div class="pane-header">
+                <span>Live Preview</span>
+                <button class="btn btn-ghost btn-sm" id="open-tab-btn" type="button">Clear Console</button>
+              </div>
+              <iframe id="preview-frame" title="Live output preview" sandbox="allow-scripts"></iframe>
+            </div>
+
+            <div class="card console-card">
+              <div class="pane-header">
+                <span>Console</span>
+                <span class="muted" id="console-count">0 logs</span>
+              </div>
+              <div id="console-output" class="console-output"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Snippet Library -->
+      <section class="view" id="view-library">
+        <div class="toolbar">
+          <input type="text" id="snip-search" class="search-input" placeholder="Search title, tags, or code..." />
+          <div class="filters">
+            <select id="snip-filter-lang" aria-label="Filter by language">
+              <option value="all">All Languages</option>
+              <option value="HTML">HTML</option>
+              <option value="CSS">CSS</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="Python">Python</option>
+              <option value="SQL">SQL</option>
+              <option value="Bash">Bash</option>
+            </select>
+            <button class="btn btn-secondary btn-sm" id="snip-fav-btn" type="button">☆ Favorites</button>
+          </div>
+        </div>
+
+        <div id="snippets-grid" class="snippets-grid"></div>
+      </section>
+
+      <!-- View: Settings -->
+      <section class="view" id="view-settings">
+        <div class="settings-grid">
+          <div class="card">
+            <h3 class="card-title">Local Data & Backup</h3>
+            <p class="card-desc">Snippets and playground code are saved locally in your browser's <code>localStorage</code>.</p>
+            <div class="data-actions">
+              <button class="btn btn-secondary" id="export-json-btn" type="button">Export JSON Backup</button>
+              <label class="btn btn-secondary file-btn">
+                Import JSON
+                <input type="file" id="import-json-input" accept=".json,application/json" hidden />
+              </label>
+              <button class="btn btn-secondary" id="load-sample-btn" type="button">Load Sample Snippets</button>
+              <button class="btn btn-danger" id="clear-all-btn" type="button">Clear All Data</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Editor Tips</h3>
+            <ul class="tips-list">
+              <li>Press <code>Tab</code> inside any editor pane to insert 2 spaces.</li>
+              <li><code>console.log()</code>, <code>console.warn()</code>, and runtime errors appear live below the preview.</li>
+              <li>The preview iframe runs sandboxed with <code>allow-scripts</code> for safety.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Snippet Modal -->
+  <div class="modal-backdrop" id="snip-modal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="snip-modal-title">
+      <div class="modal-header">
+        <h2 id="snip-modal-title">New Snippet</h2>
+        <button class="icon-btn" id="snip-modal-close" type="button">×</button>
+      </div>
+      <form id="snip-form" class="form-stack">
+        <input type="hidden" id="snip-id" />
+        <div class="form-row">
+          <label class="field" style="grid-column: span 2;">
+            <span>Title *</span>
+            <input type="text" id="snip-title" required maxlength="80" placeholder="e.g. Debounce Helper Function" />
+          </label>
+          <label class="field">
+            <span>Language</span>
+            <select id="snip-lang">
+              <option value="JavaScript">JavaScript</option>
+              <option value="HTML">HTML</option>
+              <option value="CSS">CSS</option>
+              <option value="Python">Python</option>
+              <option value="SQL">SQL</option>
+              <option value="Bash">Bash</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Tags (comma-separated)</span>
+          <input type="text" id="snip-tags" placeholder="utility, async, ui" />
+        </label>
+        <label class="field">
+          <span>Description</span>
+          <input type="text" id="snip-desc" maxlength="140" placeholder="What does this snippet do?" />
+        </label>
+        <label class="field">
+          <span>Code *</span>
+          <textarea id="snip-code" class="modal-code-area" rows="9" required spellcheck="false"></textarea>
+        </label>
+        <div class="modal-footer">
+          <button class="btn btn-danger" id="snip-delete-btn" type="button" hidden>Delete</button>
+          <div class="modal-footer-right">
+            <button class="btn btn-ghost" id="snip-cancel-btn" type="button">Cancel</button>
+            <button class="btn btn-primary" type="submit">Save Snippet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
